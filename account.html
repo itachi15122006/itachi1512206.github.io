@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account | TechPhantoms</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="index.html">Back to TechPhantoms</a></p>
+    <form id="authForm">
+      <h2 id="title">Sign in</h2>
+      <div id="nameRow" hidden><label for="name">Name</label><input id="name" autocomplete="name"></div>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required>
+      <p>We save your name, email and sign-in times to run your account.</p>
+      <button class="btn" type="submit" id="submitBtn">Sign in</button>
+      <p><a href="#" id="resetBtn">Forgot password?</a></p>
+      <p><button class="btn" type="button" id="switchBtn">Create a new account</button></p>
+    </form>
+    <div id="profile" hidden>
+      <h2 id="welcome"></h2>
+      <p id="userEmail"></p>
+      <button class="btn" id="logoutBtn">Log out</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </main>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
