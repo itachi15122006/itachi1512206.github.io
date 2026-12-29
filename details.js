@@ -29,7 +29,7 @@ const D = {
 "Wi-Fi Switch":["project","Turn the ESP8266 NodeMCU LED on and off from your phone on the same Wi-Fi.",["Install the ESP8266 board package","Add your Wi-Fi name and password","Upload and open Serial Monitor at 115200","Type the shown IP address in your phone browser"],"#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\nESP8266WebServer server(80);\nvoid page() {\n  server.send(200, \"text/html\", \"<a href='/on'>ON</a> <a href='/off'>OFF</a>\");\n}\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_BUILTIN, OUTPUT);\n  digitalWrite(LED_BUILTIN, HIGH);\n  WiFi.begin(\"WIFI_NAME\", \"WIFI_PASSWORD\");\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  Serial.println(WiFi.localIP());\n  server.on(\"/\", page);\n  server.on(\"/on\", []() { digitalWrite(LED_BUILTIN, LOW); page(); });\n  server.on(\"/off\", []() { digitalWrite(LED_BUILTIN, HIGH); page(); });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }"],
 "Weather Station":["project","Reads temperature and humidity with a DHT11 sensor and NodeMCU.",["Sensor VCC to 3V3, GND to GND, DATA to D2","Install the Adafruit DHT sensor library","Upload and open Serial Monitor at 115200","Later, send the readings to a web dashboard"],"#include <DHT.h>\nDHT dht(D2, DHT11);\nvoid setup() {\n  Serial.begin(115200);\n  dht.begin();\n}\nvoid loop() {\n  Serial.print(dht.readTemperature());\n  Serial.print(\" C, \");\n  Serial.print(dht.readHumidity());\n  Serial.println(\" %\");\n  delay(2000);\n}"]
 };
-const link = (name) => "detail.html?id=" + encodeURIComponent(name);
+const link = (name) => (typeof G !== "undefined" && G[name] ? "lab.html?id=" : "detail.html?id=") + encodeURIComponent(name);
 function el(parent, tag, text) {
   const e = document.createElement(tag);
   if (text) e.textContent = text;
@@ -40,6 +40,7 @@ const body = document.getElementById("dBody");
 if (body) {
   // Detail page
   const name = new URLSearchParams(location.search).get("id");
+  if (typeof G !== "undefined" && Object.hasOwn(G, name)) location.replace(link(name));
   if (Object.hasOwn(D, name)) {
     const [group, text, points, code] = D[name];
     document.getElementById("dTitle").textContent = name;
@@ -53,12 +54,11 @@ if (body) {
   // Home page: show all tutorials, then add "Read more" to every card
   const grid = document.querySelector('[data-list="tutorials"]');
   grid.textContent = "";
-  for (const [name, item] of Object.entries(D)) {
-    if (item[0] !== "tutorial") continue;
+  for (const [name, g] of Object.entries(G).filter(([, g]) => g[0] !== "Boards")) {
     const card = el(grid, "article");
     card.className = "card";
     el(card, "h3", name);
-    el(card, "p", item[1]);
+    el(card, "p", g[0] + ": " + g[3]);
   }
   document.querySelectorAll(".card h3, .project h3").forEach((h) => {
     const name = h.textContent;

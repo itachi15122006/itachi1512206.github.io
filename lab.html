@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Lab | TechPhantoms</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<main class="wrap" style="padding-top:32px;padding-bottom:80px">
+<p><a href="index.html">← Home</a> &nbsp; <a href="lab.html">All projects</a></p>
+<div id="out"></div>
+</main>
+<script src="guides.js"></script>
+<script>
+const out = document.getElementById("out");
+const add = (parent, tag, text, cls) => {
+  const e = parent.appendChild(document.createElement(tag));
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+};
+const id = new URLSearchParams(location.search).get("id");
+if (Object.hasOwn(G, id)) {
+  const [level, tags, board, how, parts, wires, code, explain, mistake] = G[id];
+  add(out, "h2", id);
+  add(out, "p", level + " · " + tags.replace(",", ", ") + " · " + board);
+  [["How it works", how], ["Components", parts], ["Connections", wires], ["Code", code], ["Code explained", explain], ["Common mistake", mistake]].forEach(([title, text]) => {
+    const box = add(out, "section", "", "card static");
+    box.style.marginBottom = "16px";
+    add(box, "h3", title);
+    add(box, title === "Code" ? "pre" : "p", text);
+    if (title === "Code") {
+      const b = add(box, "button", "Copy code", "btn");
+      b.onclick = () => navigator.clipboard.writeText(code).then(() => (b.textContent = "Copied"));
+    }
+  });
+} else {
+  add(out, "h2", "Project Lab");
+  const bar = add(out, "p");
+  const select = add(bar, "select", "", "btn");
+  ["All components", "LED", "Sensor", "Motor", "Wi-Fi", "Microcontroller", "Software"].forEach((t) => add(select, "option", t));
+  const list = add(out, "div");
+  const show = () => {
+    list.textContent = "";
+    for (const level of ["Boards", "Basic", "Intermediate", "Advanced"]) {
+      const items = Object.entries(G).filter(([, g]) => g[0] === level && (select.selectedIndex === 0 || g[1].includes(select.value)));
+      if (!items.length) continue;
+      add(list, "h3", level).style.margin = "32px 0 14px";
+      const grid = add(list, "div", "", "grid");
+      for (const [name, g] of items) {
+        const a = add(grid, "a", "", "card");
+        a.href = "lab.html?id=" + encodeURIComponent(name);
+        a.style.textDecoration = "none";
+        add(a, "h3", name);
+        add(a, "p", g[3]);
+      }
+    }
+  };
+  select.onchange = show;
+  show();
+}
+</script>
+<script src="bot.js"></script>
+</body>
+</html>

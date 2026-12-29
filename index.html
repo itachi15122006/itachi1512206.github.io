@@ -6,13 +6,15 @@
 <title>TechPhantoms | Imagine. Engineer. Innovate.</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.png">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link href="style.css" rel="stylesheet">
 </head>
 <body>
 <header class="top"><nav class="wrap">
 <a class="brand" href="#home"><img src="logo.png" alt="">Tech<span>Phantoms</span></a>
 <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
-<ul id="menu"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#explore">Explore</a></li><li><a href="#contact">Contact</a></li><li><a href="account.html">Sign in</a></li><li><a class="btn" href="#idea">Let's Build Together</a></li></ul>
+<ul id="menu"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#explore">Explore</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="lab.html">Project Lab</a></li><li><a href="account.html">Sign in</a></li><li><a class="btn" href="#idea">Let's Build Together</a></li></ul>
 </nav></header>
 <main>
 <section id="home" class="hero"><div class="wrap split">
@@ -26,7 +28,7 @@
 <div class="timeline"><h3>Vision</h3><p>A community where learners build and share together.</p><h3>Mission</h3><p>Make technology easier to learn through hands-on work.</p><h3>Journey</h3><p>Add how and when your team started, and your milestones.</p></div></section>
 <section id="services" class="wrap"><h2>Services</h2><div class="grid"><article class="card"><span class="no">&lt;/&gt;</span><h3>Web Development</h3><p>Fast, responsive sites and web apps.</p></article><article class="card"><span class="no">µC</span><h3>Embedded Systems</h3><p>Firmware for Arduino, ESP8266 and more.</p></article><article class="card"><span class="no">⚙</span><h3>Robotics &amp; Automation</h3><p>Machines that sense, decide and move.</p></article><article class="card"><span class="no">≋</span><h3>IoT Solutions</h3><p>Connected devices you can monitor and control.</p></article><article class="card"><span class="no">AI</span><h3>AI &amp; Machine Learning</h3><p>Models that learn from data to solve tasks.</p></article><article class="card"><span class="no">⏚</span><h3>Electronics Prototyping</h3><p>From breadboard circuit to working prototype.</p></article></div></section>
 <section id="projects" class="wrap"><h2>Featured projects</h2><div class="projects"><article class="project"><div class="thumb a"><span>WiFi</span></div><div><h3>Wi-Fi Switch</h3><p>Control an LED from your phone.</p><ul><li>ESP8266</li><li>IoT</li></ul></div></article><article class="project"><div class="thumb b"><span>cm</span></div><div><h3>Distance Meter</h3><p>Measure range with ultrasonic sound.</p><ul><li>Arduino</li><li>HC-SR04</li></ul></div></article><article class="project"><div class="thumb c"><span>°C</span></div><div><h3>Weather Station</h3><p>Temperature and humidity on a dashboard.</p><ul><li>Sensors</li><li>Web</li></ul></div></article></div></section>
-<section id="explore" class="wrap"><h2>Explore and learn</h2><input id="search" type="search" placeholder="Search topics and tutorials" aria-label="Search topics and tutorials"><p id="searchStatus" role="status"></p><div><h3>Technology</h3><div class="grid" data-list="technology"></div></div><div><h3>Programming</h3><div class="grid" data-list="programming"></div></div><div><h3>AI &amp; Robotics</h3><div class="grid" data-list="ai"></div></div><div><h3>Tutorials</h3><div class="grid" data-list="tutorials"></div></div></section>
+<section id="explore" class="wrap"><h2>Explore and learn</h2><input id="search" type="search" placeholder="Search topics and tutorials" aria-label="Search topics and tutorials"><p id="searchStatus" role="status"></p><div><h3>Technology</h3><div class="grid" data-list="technology"></div></div><div><h3>AI &amp; Robotics</h3><div class="grid" data-list="ai"></div></div><div><h3>Tutorials</h3><div class="grid" data-list="tutorials"></div></div></section>
 <section id="idea" class="wrap split"><div><h2>HAVE AN IDEA?<br><em>LET'S BUILD IT.</em></h2><p>Tell us what you want to make and how to reach you.</p></div>
 <form id="ideaForm" class="panel" action="https://formspree.io/f/mrpkjzql" method="POST"><label for="project">Project name</label><input id="project" name="project" type="text" required><label for="idea_description">Idea description</label><textarea id="idea_description" name="idea_description" rows="5" required></textarea><label for="idea_name">Your name</label><input id="idea_name" name="idea_name" type="text" required><label for="idea_email">Email</label><input id="idea_email" name="idea_email" type="email" required><button class="btn" type="submit">Submit idea</button><p role="status"></p></form></section>
 <section id="team" class="wrap"><h2>The team</h2><div class="grid"><article class="card member"><div class="avatar">01</div><h3>Member name</h3><p>Founder and developer</p><a href="https://github.com/">GitHub</a> <a href="https://linkedin.com/">LinkedIn</a></article><article class="card member"><div class="avatar">02</div><h3>Member name</h3><p>Embedded engineer</p><a href="https://github.com/">GitHub</a> <a href="https://linkedin.com/">LinkedIn</a></article><article class="card member"><div class="avatar">03</div><h3>Member name</h3><p>Designer</p><a href="https://github.com/">GitHub</a> <a href="https://linkedin.com/">LinkedIn</a></article></div></section>
@@ -37,10 +39,11 @@
     <div class="wrap">
       <p>© <span id="year"></span> TechPhantoms</p>
       <!-- Replace these with your own profile links -->
-      <p><a href="https://github.com/">GitHub</a> <a href="https://youtube.com/">YouTube</a> <a href="https://instagram.com/">Instagram</a> <a href="https://linkedin.com/">LinkedIn</a></p>
+      <p class="social"><a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a><a href="https://youtube.com/" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a><a href="https://www.instagram.com/soul.____124" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a><a href="https://linkedin.com/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a></p>
     </div>
   </footer>
   <script src="script.js"></script>
+  <script src="guides.js"></script>
   <script src="details.js"></script>
   <script src="effects.js"></script>
 <script src="bot.js"></script>

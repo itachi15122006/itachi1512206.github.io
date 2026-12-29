@@ -186,3 +186,7 @@ footer{background:linear-gradient(#0066ff14,transparent)}
 .brand{display:flex;align-items:center}
 .brand img{width:44px;height:44px;border-radius:50%;margin-right:10px;box-shadow:0 0 16px #0066ff99}
 .pet[hidden]{display:none}
+.social{display:flex;flex-wrap:wrap;gap:12px;max-width:none}
+.social a{display:flex;align-items:center;gap:8px;margin:0;padding:9px 16px;border:1px solid #00b7ff44;border-radius:99px;text-decoration:none}
+.social a:hover{background:#0066ff33;border-color:var(--glow)}
+.social i{font-size:18px}

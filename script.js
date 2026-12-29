@@ -5,13 +5,6 @@ const content = {
     ["Cloud computing", "Running apps and storing data on remote servers."],
     ["Cybersecurity", "Protecting your accounts, devices and data."]
   ],
-  programming: [
-    ["HTML", "The structure of every web page."],
-    ["CSS", "Colours, layout and animation."],
-    ["JavaScript", "Makes pages respond to people."],
-    ["Python", "Readable language for automation, data and AI."],
-    ["C++", "Fast language used in Arduino and robotics."]
-  ],
   ai: [
     ["Image classifier", "Teach a model to tell objects apart."],
     ["Line-follower robot", "Use sensors to steer along a track."],
