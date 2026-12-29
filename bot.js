@@ -1,14 +1,6 @@
 // Phantom: a small creature that wanders the site and answers questions
 (() => {
-const css = `
-.pet{position:fixed;left:0;top:0;z-index:30;width:64px;height:74px;border:0;background:none;padding:0;cursor:pointer;transition:transform 4s ease-in-out}
-.pet span{display:block;position:relative;width:64px;height:70px;border-radius:32px 32px 8px 8px;background:linear-gradient(160deg,#00b7ff,#0044cc 70%);box-shadow:0 0 28px #00b7ffaa;animation:bob 2s ease-in-out infinite;clip-path:polygon(0 0,100% 0,100% 100%,83% 86%,66% 100%,50% 86%,33% 100%,16% 86%,0 100%)}
-.pet span::before{content:"";position:absolute;left:8px;top:14px;width:48px;height:32px;border-radius:50%;background:#05070d}
-.pet i{position:absolute;top:26px;left:18px;width:10px;height:6px;border-radius:50%;background:#7fe9ff;box-shadow:0 0 8px #7fe9ff;animation:blink 4s infinite}
-.pet i+i{left:36px}
-@keyframes bob{50%{translate:0 -8px}}
-@keyframes blink{94%{scale:1 .1}}
-.chat{position:fixed;right:16px;bottom:16px;z-index:31;width:min(340px,calc(100vw - 32px));height:min(440px,75vh);display:flex;flex-direction:column;background:#0a1022;border:1px solid #00b7ff66;border-radius:18px;box-shadow:0 20px 60px #000a;overflow:hidden}
+const chatCss = `.chat{position:fixed;right:16px;bottom:16px;z-index:31;width:min(340px,calc(100vw - 32px));height:min(440px,75vh);display:flex;flex-direction:column;background:#0a1022;border:1px solid #00b7ff66;border-radius:18px;box-shadow:0 20px 60px #000a;overflow:hidden}
 .chat[hidden]{display:none}
 .chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0066ff;color:#fff;font-weight:600}
 .chat header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
@@ -19,10 +11,30 @@ const css = `
 .chat form{display:flex;gap:8px;padding:10px;max-width:none}
 .chat input{flex:1;min-width:0;padding:10px}
 .chat form button{border:0;border-radius:10px;background:#0066ff;color:#fff;padding:0 16px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.pet{transition:none}.pet span,.pet i{animation:none}}`;
-document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+`;
+const css = `
+.pet{position:fixed;left:0;top:0;z-index:30;width:100px;height:100px;border:0;background:none;padding:0;cursor:pointer;transition:transform 4s ease-in-out;filter:drop-shadow(0 0 12px #00b7ffcc)}
+.pet .body{position:absolute;left:12px;top:0;width:60px;height:78px;border-radius:30px 30px 6px 6px;background:linear-gradient(165deg,#5fd8ff,#0a6bff 55%,#0838a8);clip-path:polygon(0 0,100% 0,100% 100%,83% 88%,66% 100%,50% 88%,33% 100%,16% 88%,0 100%);animation:bob 2.2s ease-in-out infinite}
+.pet .body::before{content:"";position:absolute;left:7px;top:15px;width:46px;height:30px;border-radius:50%;background:#05070d}
+.pet .body::after{content:"";position:absolute;left:12px;top:5px;width:20px;height:10px;border-radius:50%;background:#ffffff55;transform:rotate(-20deg)}
+.pet i{position:absolute;z-index:2;top:26px;left:27px;width:10px;height:11px;border-radius:50%;background:#9af0ff;box-shadow:0 0 8px #7fe9ff;animation:blink 4s infinite}
+.pet i+i{left:49px}
+.pet em{position:absolute;z-index:1;top:50px;width:16px;height:16px;border-radius:50%;background:linear-gradient(160deg,#5fd8ff,#0a6bff);animation:bob 2.2s ease-in-out infinite}
+.pet em:first-of-type{left:0;transform-origin:100% 0;animation:waveL 1.6s ease-in-out infinite}
+.pet em:last-of-type{right:0;transform-origin:0 0;animation:waveR 1.6s ease-in-out infinite}
+.pet u{position:absolute;z-index:3;right:-2px;top:2px;width:4px;height:94px;border-radius:2px;background:linear-gradient(#8a97b8,#3b4666);transform:rotate(12deg);transform-origin:50% 70%;animation:sway 2.2s ease-in-out infinite}
+.pet u::before{content:"";position:absolute;left:-30px;top:-4px;width:34px;height:26px;border-top:5px solid #9af0ff;border-left:5px solid #9af0ff;border-radius:34px 0 0 0;filter:drop-shadow(0 0 6px #00b7ff)}
+@keyframes sway{50%{rotate:4deg}}
+.pet:hover .body{filter:brightness(1.2)}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes blink{94%{scale:1 .1}}
+@keyframes waveL{50%{translate:-4px -12px}}
+@keyframes waveR{50%{translate:4px -4px}}
+.pet[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.pet{transition:none}.pet .body,.pet i,.pet em,.pet u{animation:none}}`;
+document.head.insertAdjacentHTML("beforeend", `<style>${css}${chatCss}</style>`);
 document.body.insertAdjacentHTML("beforeend", `
-<button class="pet" aria-label="Open chat"><span><i></i><i></i></span></button>
+<button class="pet" aria-label="Open chat"><em></em><em></em><span class="body"></span><i></i><i></i><u></u></button>
 <div class="chat" role="dialog" aria-label="Phantom chat" hidden>
 <header>Phantom assistant <button aria-label="Close chat">×</button></header>
 <div class="log" aria-live="polite"></div>
@@ -34,11 +46,11 @@ const log = chat.querySelector(".log"), input = chat.querySelector("input");
 // Wandering
 function wander() {
   if (!chat.hidden || pet.matches(":hover")) return;
-  const x = 10 + Math.random() * (innerWidth - 90);
+  const x = 10 + Math.random() * (innerWidth - 110);
   const y = 90 + Math.random() * Math.max(0, innerHeight - 180);
   pet.style.transform = `translate(${x}px, ${y}px)`;
 }
-pet.style.transform = `translate(${innerWidth - 90}px, ${innerHeight - 100}px)`;
+pet.style.transform = `translate(${innerWidth - 110}px, ${innerHeight - 100}px)`;
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(wander, 5000);
 
 function say(text, mine, url) {
